@@ -40,8 +40,8 @@ export default function CanvasWithResizableLogo({ logo } : CanvasProps) {
           minHeight={minHeight}
           maxWidth={maxWidth}
           maxHeight={maxHeight}
-          onDragStop={(e, d) => setPos({ x: d.x, y: d.y })}
-          onResizeStop={(e, dir, ref, delta, position) => {
+          onDragStop={(_e, d) => setPos({ x: d.x, y: d.y })}
+          onResizeStop={(_e, _dir, ref, _delta, position) => {
             setSize({ width: ref.offsetWidth, height: ref.offsetHeight });
             setPos(position);
           }}

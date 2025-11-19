@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState, Fragment } from 'react';
 import FileUploadController from './Upload'; // Assuming your controller is here
 import Gallery from './Gallery'; 
 import DEFAULT_IMAGE_URL from '../assets/logo.png'; 
@@ -15,7 +15,7 @@ function ParentApp() {
   // We'll focus on the URL for the gallery.
   
   // This is the callback function passed to the FileUploadController
-  const handleFileReady = (file, blobUrl) => {
+  const handleFileReady = (_file: File, blobUrl: string) => {
     // When a file is successfully processed, update the state with the new blob URL
     setGalleryImageUrl(blobUrl);
     console.log('Using uploaded image blob URL:', blobUrl);
@@ -55,26 +55,30 @@ function ParentApp() {
       )}
     
       {isUploadVisible && (
-      <React.Fragment>
-        <p>
+      <Fragment>
+        <div style={{ fontSize: "3vh" }}>
+          <p>
             Current Image Source: 
             <strong>{galleryImageUrl === DEFAULT_IMAGE_URL ? 'Default Logo' : 'User Upload'}</strong>
-        </p>
+          </p>
+        </div>
         <button 
             onClick={handleNextStep} 
             style={{ 
                 padding: '12px 25px', 
-                fontSize: '18px', 
+                fontSize: '3vh', 
                 background: '#28a745', 
                 color: 'white', 
                 border: 'none', 
                 borderRadius: '5px', 
-                cursor: 'pointer' 
+                cursor: 'pointer', 
+                width: "20vw",
+                height: "10vh"
             }}
         >
-            Set Logo Location
+            Design
         </button>
-      </React.Fragment>
+      </Fragment>
       )}
 
     

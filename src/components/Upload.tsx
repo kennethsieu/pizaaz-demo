@@ -1,62 +1,61 @@
-import React, { useState, useCallback, useEffect } from 'react';
-import { useDropzone } from 'react-dropzone';
+import { useState, useCallback, useEffect } from "react";
+import { useDropzone } from "react-dropzone";
 
-// Basic styling (simplified)
-const baseStyle = { 
-    padding: '20px', 
-    border: '2px dashed #4F86F7', 
-    backgroundColor: '#f5f8ff',
-    borderRadius: '8px',
-    textAlign: 'center', 
-    cursor: 'pointer',
-    marginBottom: '15px' 
+const baseStyle: React.CSSProperties = {
+  padding: "20px",
+  border: "2px dashed #4F86F7",
+  backgroundColor: "#f5f8ff",
+  borderRadius: "8px",
+  textAlign: "center",
+  cursor: "pointer",
+  marginBottom: "15px",
+  height: "20vh",
+  fontSize: "2vw"
 };
 
-/**
- * @param {function(File, string): void} onFileReady - Callback function 
- * that receives the original File object and the blob URL.
- */
-function FileUploadController({ onFileReady }) {
-  const [fileToProcess, setFileToProcess] = useState(null);
-  const [imagePreviewUrl, setImagePreviewUrl] = useState(null);
+interface FileUploadControllerProps {
+  onFileReady: (file: File, url: string) => void;
+}
 
-  // 1. Drop Zone Handler: ONLY saves the file object
-  const onDrop = useCallback(acceptedFiles => {
+export default function FileUploadController({
+  onFileReady,
+}: FileUploadControllerProps) {
+  const [fileToProcess, setFileToProcess] = useState<File | null>(null);
+  const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null);
+
+  // Drop handler
+  const onDrop = useCallback((acceptedFiles: File[]) => {
     if (acceptedFiles.length > 0) {
       setFileToProcess(acceptedFiles[0]);
-      setImagePreviewUrl(null); // Clear any old preview
+      setImagePreviewUrl(null);
     }
   }, []);
 
-  // 2. Button Handler: Generates the blob URL and passes data to the parent
+  // Process handler
   const handleProcessImage = () => {
-    if (fileToProcess) {
-      // 2a. Generate the blob URL
-      const url = URL.createObjectURL(fileToProcess);
-      setImagePreviewUrl(url); 
-
-      // 2b. Call the parent's callback function with both the File and the URL
-      onFileReady(fileToProcess, url);
-    } else {
+    if (!fileToProcess) {
       alert("Please drop an image first.");
+      return;
     }
+
+    const url = URL.createObjectURL(fileToProcess);
+    setImagePreviewUrl(url);
+    onFileReady(fileToProcess, url);
   };
 
-  // 3. Cleanup: Revoke the old URL whenever the imagePreviewUrl changes
+  // Cleanup old previews
   useEffect(() => {
     return () => {
       if (imagePreviewUrl) {
         URL.revokeObjectURL(imagePreviewUrl);
-        // NOTE: This cleanup revokes the *previous* URL, but the *current*
-        // URL is passed to the parent, so the parent is responsible for its final cleanup.
       }
     };
   }, [imagePreviewUrl]);
 
-  // Drop zone configuration
+  // Dropzone config
   const { getRootProps, getInputProps } = useDropzone({
     onDrop,
-    accept: { 'image/*': [] },
+    accept: { "image/*": [] },
     multiple: false,
   });
 
@@ -64,38 +63,48 @@ function FileUploadController({ onFileReady }) {
     <div>
       <div {...getRootProps({ style: baseStyle })}>
         <input {...getInputProps()} />
-        <p>🖼️ Drag 'n' drop an image here</p>
+        <p>🖼️ Drag 'n' drop an image here</p> 
+        <p style = {{fontSize: "2vh"}}> Or press design to use default pizaaz logo</p>
         {fileToProcess && (
-          <p style={{ color: '#007bff', fontWeight: 'bold' }}>
+          <p style={{ color: "#007bff", fontWeight: "bold" }}>
             Ready to process: {fileToProcess.name}
           </p>
         )}
       </div>
 
-      <button 
-        onClick={handleProcessImage} 
-        disabled={!fileToProcess} 
-        style={{ padding: '10px 20px', fontSize: '16px', background: '#007bff', color: 'white', border: 'none', borderRadius: '5px', cursor: 'pointer' }}
+      <button
+        onClick={handleProcessImage}
+        disabled={!fileToProcess}
+        style={{
+          padding: "10px 20px",
+          fontSize: "2vh",
+          background: "#007bff",
+          color: "white",
+          border: "none",
+          borderRadius: "5px",
+          cursor: "pointer",
+          width: "10vw",
+          height: "5vh",
+          
+        }}
       >
         Upload
       </button>
 
-      {/* Image Preview (This component still shows the preview for immediate feedback) */}
       {imagePreviewUrl && (
-        <div style={{ marginTop: '20px' }}>
+        <div style={{ marginTop: "20px" }}>
           <h4>Local Preview:</h4>
-          <img 
-            src={imagePreviewUrl} 
-            alt="Processed Preview" 
-            style={{ maxWidth: '100%', maxHeight: '200px', objectFit: 'contain' }}
-            // We use onLoad to revoke the URL *after* the image is displayed, 
-            // but since the parent also holds this URL, we rely on the parent 
-            // for the final cleanup.
+          <img
+            src={imagePreviewUrl}
+            alt="Processed Preview"
+            style={{
+              maxWidth: "100%",
+              maxHeight: "200px",
+              objectFit: "contain",
+            }}
           />
         </div>
       )}
     </div>
   );
 }
-
-export default FileUploadController;

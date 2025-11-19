@@ -57,7 +57,7 @@ export default function Gallery({logo} : CanvasProps) {
  
     return (
         <div className="page"> 
-            <div className = "title"> {currentColor?.name ?? "Not working"} </div>
+            <div className = "title"> {currentColor?.name ?? "Not working"} : {currentColor?.colorId} </div>
             <div className="buttonBar">
                 {colors.map((btn) => (
                     <button 
@@ -76,10 +76,14 @@ export default function Gallery({logo} : CanvasProps) {
                 <img src={currentColor?.url} width= "2000px" style={{display: "block", maxWidth: "100%"}}/>
                 <div style={{
                     position: "absolute",
-                    top: "15%",
-                    left: "25%",
+                    top: "0",
+                    left: "0",
                     width: "100%",
                     height: "100%",
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    flexDirection: "column",
                 }}>
                 <CanvasWithResizableLogo logo={logo}/>
                 </div>
