@@ -81,7 +81,7 @@ export default function Gallery({logo} : CanvasProps) {
                     width: "100%",
                     height: "100%",
                 }}>
-                <CanvasWithResizableLogo logo={logo} colorId = {currentColor?.colorId}/>
+                <CanvasWithResizableLogo logo={logo}/>
                 </div>
             </div>
         </div>

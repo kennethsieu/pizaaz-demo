@@ -1,15 +1,14 @@
 interface CanvasProps {
   logo: string;
-  colorId: number;
 }
 
 import { useState, useRef } from "react";
 import { Rnd } from "react-rnd";
 
-export default function CanvasWithResizableLogo({ logo, colorId } : CanvasProps) {
+export default function CanvasWithResizableLogo({ logo } : CanvasProps) {
   const nodeRef = useRef(null);
   const canvasWidth = 1000;
-  const canvasHeight = 1700;
+  const canvasHeight = 1250;
 
   const [size, setSize] = useState({ width: 0, height: 0 });
   const [pos, setPos] = useState({ x: 0, y: 0 });
@@ -83,7 +82,6 @@ export default function CanvasWithResizableLogo({ logo, colorId } : CanvasProps)
         API Values <br></br>
         Front X: {Math.round(pos.x)} | Front Y: {Math.round(pos.y)} <br />
         Front W: {Math.round(size.width)} | Front H: {Math.round(size.height)} <br/>
-        ColorID: {colorId}
       </div>
     </>
   );
