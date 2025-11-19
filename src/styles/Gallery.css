@@ -1,0 +1,23 @@
+.page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.title {
+    margin-top: 5vh;
+    font-size: 70px;
+}
+
+.canvas {
+  margin-top: 50px;
+  width: 1000px;
+  height: 1250px;
+  border: 2px dotted blue;
+  position: relative;
+}
+
+.positionLabel {
+    font-size: 40px;
+}
